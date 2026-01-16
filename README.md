@@ -1,97 +1,115 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# BeautyCam - Face Filter Camera App
 
-# Getting Started
+Snow 앱과 유사한 얼굴 필터 및 뷰티 효과를 제공하는 React Native 앱입니다.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 주요 기능
 
-## Step 1: Start Metro
+- 📸 실시간 카메라 프리뷰
+- 👤 얼굴 인식 및 추적
+- ✨ 뷰티 필터 (피부 보정, 눈/입술 강조)
+- 🎭 AR 스티커 (고양이 귀, 안경, 왕관 등)
+- 🎨 이펙트 필터 (빈티지, 따뜻한, 시원한)
+- 💾 사진 저장 및 공유
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 기술 스택
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- React Native 0.83.1
+- TypeScript
+- react-native-vision-camera (카메라)
+- @react-native-ml-kit/face-detection (얼굴 인식)
+- react-native-reanimated (애니메이션)
+- react-native-svg (그래픽)
 
-```sh
-# Using npm
-npm start
+## 설치 및 실행
 
-# OR using Yarn
-yarn start
+### 1. 의존성 설치
+
+```bash
+cd BeautyCam
+npm install
+# 또는
+yarn install
 ```
 
-## Step 2: Build and run your app
+### 2. iOS 설정
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```bash
+cd ios
+pod install
+cd ..
 ```
 
-### iOS
+### 3. Android 설정
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+Android는 추가 설정이 필요 없습니다 (자동 설정됨).
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+### 4. 앱 실행
 
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+#### iOS
+```bash
 npm run ios
-
-# OR using Yarn
+# 또는
 yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+#### Android
+```bash
+npm run android
+# 또는
+yarn android
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 프로젝트 구조
 
-## Step 3: Modify your app
+```
+BeautyCam/
+├── src/
+│   ├── components/        # 재사용 가능한 컴포넌트
+│   │   ├── Camera/        # 카메라 관련 컴포넌트
+│   │   ├── FilterSelector/ # 필터 선택 UI
+│   │   └── BeautySlider/  # 뷰티 효과 슬라이더
+│   ├── hooks/             # 커스텀 훅
+│   │   ├── useCamera.ts
+│   │   ├── useFaceDetection.ts
+│   │   └── useFilters.ts
+│   ├── screens/           # 화면 컴포넌트
+│   │   └── CameraScreen.tsx
+│   ├── utils/             # 유틸리티 함수
+│   │   ├── filterEffects.ts
+│   │   └── imageProcessing.ts
+│   ├── types/             # TypeScript 타입 정의
+│   └── constants/         # 상수
+│       └── filters.ts
+└── App.tsx
+```
 
-Now that you have successfully run the app, let's make changes!
+## 개발 단계
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### ✅ 완료된 기능
+- 프로젝트 구조 설정
+- 기본 카메라 화면
+- 필터 선택 UI
+- 뷰티 슬라이더 컴포넌트
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### 🚧 진행 중 / TODO
+- [ ] ML Kit 얼굴 인식 실제 구현
+- [ ] 필터 효과 실제 적용
+- [ ] AR 스티커 이미지 추가 및 위치 계산
+- [ ] 뷰티 효과 실제 적용
+- [ ] 사진 저장 기능 테스트
+- [ ] 성능 최적화
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## 문서
 
-## Congratulations! :tada:
+- [테스트 가이드](./docs/TESTING.md) - 단위 테스트, 컴포넌트 테스트, E2E 테스트 방법
+- [배포 가이드](./docs/DEPLOYMENT.md) - Android 및 iOS 앱 배포 방법
 
-You've successfully run and modified your React Native App. :partying_face:
+## 주의사항
 
-### Now what?
+1. **카메라 권한**: 앱 실행 시 카메라 권한이 필요합니다.
+2. **ML Kit 설정**: Android와 iOS에서 ML Kit 설정이 필요할 수 있습니다.
+3. **성능**: 얼굴 인식은 실시간으로 처리되므로 성능 최적화가 중요합니다.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## 라이선스
 
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+MIT
